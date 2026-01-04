@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TASTY TALES HUB </title>
+
+  <link rel="stylesheet" href="mainpage.css">
+  
+<script src="https://cdn.tailwindcss.com"></script>
+ 
+</head>
+
+<body class="bg-gray-50 text-gray-800 custom-body">
+
+ <!-- ========== HEADER ========== -->
+<header id="top" role="banner">
+  <div class="left">
+    <button class="menu-btn" onclick="openMenu()" aria-label="Open menu">Menu</button>
+  </div>
+
+  <div class="center" style="justify-content:center; flex:1;">
+    <!-- Project name with auto typing -->
+    <div class="project-name" id="projectTyping" aria-live="polite"> </div>
+  </div>
+
+  <div class="right">
+    
+    <div class="signin" onclick="openLogin()">Sign In</div>
+  </div>
+</header>
+
+
+<!-- ========== SIDEBAR ========== -->
+<aside id="sidebar" aria-hidden="true">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;">
+    <strong style="font-family:'Poppins',sans-serif ;" class="menuu">Menu</strong>
+    <div class="close" onclick="closeMenu()">✖</div>
+  </div>
+
+  <nav>
+    <a href="mainpage.html" class="men">Home</a>
+    <a href="ingredients/ingredients.html"  class="men">Food ingredients</a>
+    <a href="process.html"  class="men">Food Processing</a>
+    <a href="food shop/new product.html" class="men">Food Shop</a  >
+    <a href="contact us/Contact.html"   class="men">Contact us</a>
+  </nav>
+
+</aside>
+
+
+
+<!-- ========== LOGIN POPUP ========== -->
+<div id="loginPopup" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="login-box" role="document" aria-labelledby="loginTitle">
+   
+<h1 class="form-title"><b>Create Account</b></h1>
+        <form>
+          <label for="fname">First Name</label>
+          <input type="text" id="fname" name="firstname" placeholder="Your name..">
+
+          <label for="lname">Last Name</label>
+          <input type="text" id="lname" name="lastname" placeholder="Your last name..">
+          
+          <label for="tel">Phone:</label>
+          <input type="tel" id="tel" name="tel" placeholder="01XYYYYYYYY">
+
+          <label for="email">Email:</label>
+          <input type="email" id="email" class="email" placeholder="xyyy12@gmail.com">
+          <label for="password">Password:</label>
+          <input type="password" id="password" class="email" placeholder="tamim234@BAu">
+          
+          <div class="btn-group">
+            <input type="submit" value="Confirm" style="background-color: bisque;">
+            <input type="reset" value="Reset" style="background-color: bisque;">
+          </div>
+        </form>
+
+
+    </div>
+</div>
+ 
+
+  <!-- HERO SECTION -->
+  <section class="hero-section">
+
+        <!-- Slideshow -->
+    <div class="slideshow" id="gallery" aria-roledescription="carousel">
+      <img class="slide active" src="home1.jpeg" alt="Scenic photo 1">
+      <img class="slide" src="bge1.jpeg" alt="Scenic photo 2">
+      <img class="slide" src="homee.jpeg" alt="Scenic photo 3">
+
+     
+     <div class="overlay"></div>
+
+     <div class="hero-content">
+       <h2 class="hero-title">Delicious Food Made Simple</h2>
+       <p class="hero-text">
+         Explore recipes, calculate ingredients, learn food processes, and shop all in one place.
+       </p>
+       <a href="#start" class="hero-button">
+         Get Started
+       </a>
+       </div>
+    </div>
+  </section>
+
+  <!-- FEATURES SECTION -->
+  <section id="start" class="py-20 px-6" style="background-color: antiquewhite;">
+    <h3 class="section-title">What We Offer</h3>
+
+    <div class="grid md:grid-cols-3 gap-10 max-w-6xl mx-auto">
+
+      <div class="feature-card" onclick="location.href='ingredients/ingredients.html'">
+        <img src="https://img.icons8.com/color/96/ingredients.png" class="mx-auto mb-4"  />
+        <h4 class="feature-title">Ingredient Calculator</h4>
+        <p>Accurately adjust recipe quantities with our smart calculator.</p>
+      </div>
+
+      <div class="feature-card"   onclick="location.href='process.html'" >
+        <img src="https://img.icons8.com/color/96/cooking.png" class="mx-auto mb-4"       />
+        <h4 class="feature-title">Food Process Guides</h4>
+        <p>Step-by-step methods to cook your meals perfectly every time.</p>
+      </div>
+
+      <div class="feature-card"    onclick="location.href='food shop/new product.html' ">
+        <img src="https://img.icons8.com/color/96/shopping-bag.png" class="mx-auto mb-4" />
+        <h4 class="feature-title">Food Shop</h4>
+        <p>Buy fresh ingredients and kitchen essentials from our curated shop.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- POPULAR RECIPES -->
+  <section class="bg-green-50 py-20 px-6">
+    <h3 class="section-title">Popular Recipes</h3>
+
+    <div class="grid md:grid-cols-3 gap-10 max-w-6xl mx-auto">
+      
+      <div class="recipe-card" onclick="location.href='food shop/new product.html'">
+        <img src="home.jpeg" class="recipe-img" />
+        <div class="p-6">
+          <h4 class="recipe-title">Pasta Primavera</h4>
+          <p>Fresh veggies, creamy sauce, and perfect pasta.</p>
+        </div>
+      </div>
+
+      <div class="recipe-card" onclick="location.href='food shop/new product.html'">
+        <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe" class="recipe-img" />
+        <div class="p-6">
+          <h4 class="recipe-title">Crispy Fried Chicken</h4>
+          <p>Golden, crunchy, and full of flavor.</p>
+        </div>
+      </div>
+
+      <div class="recipe-card" onclick="location.href='food shop/new product.html'">
+        <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b" class="recipe-img" />
+        <div class="p-6">
+          <h4 class="recipe-title">Healthy Green Salad</h4>
+          <p>Light, refreshing, and packed with nutrients.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    © 2025 . All rights reserved by >© ID- 2407026__2407037__2407044__2407050 
+  </footer>
+
+
+
+
+<script>
+
+
+/* ========== SIDEBAR CONTROLS ========== */
+const sidebar = document.getElementById('sidebar');
+function openMenu(){ sidebar.classList.add('open'); sidebar.setAttribute('aria-hidden','false'); }
+function closeMenu(){ sidebar.classList.remove('open'); sidebar.setAttribute('aria-hidden','true'); }
+
+/* close when clicking outside sidebar (on small screens) */
+document.addEventListener('click', (e)=>{
+  if (!sidebar.contains(e.target) && !e.target.closest('.menu-btn')) {
+    closeMenu();
+  }
+});
+
+
+/* ========== LOGIN MODAL ========== */
+const loginPopup = document.getElementById('loginPopup');
+function openLogin(){
+  loginPopup.style.display = 'flex';
+  loginPopup.setAttribute('aria-hidden','false');
+}
+function closeLogin(){
+  loginPopup.style.display = 'none';
+  loginPopup.setAttribute('aria-hidden','true');
+}
+// simple demo submit handler
+function submitLogin(){
+  const u = document.getElementById('loginUser').value;
+  // demo: accept non-empty
+  if (!u) { alert('enter username'); return; }
+  alert('Sagotomooo, ' + u + ' — Tasty tales hub');
+  closeLogin();
+}
+
+/* close login on backdrop click */
+loginPopup.addEventListener('click', (evt)=>{
+  if (evt.target === loginPopup) closeLogin();
+});
+
+
+/* ========== Typing effect for project name ========== */
+const typingEl = document.getElementById('projectTyping');
+const names = ["TASTY TALES HUB", "TASTY TALES HUB", "TASTY TALES HUB"]; // keep repeated for subtle loop
+let tIndex = 0, cIndex = 0, deleting=false;
+function typeLoop(){
+  const current = names[tIndex];
+  if (!deleting){
+    cIndex++;
+    typingEl.textContent = current.slice(0,cIndex);
+    if (cIndex === current.length){ deleting = true; setTimeout(typeLoop, 900); return; }
+    setTimeout(typeLoop, 90);
+  } else {
+    cIndex--;
+    typingEl.textContent = current.slice(0,cIndex);
+    if (cIndex === 0){ deleting=false; tIndex=(tIndex+1)%names.length; setTimeout(typeLoop, 400); return; }
+    setTimeout(typeLoop, 60);
+  }
+}
+typeLoop();
+
+
+
+/* ========== SLIDESHOW  ========== */
+const slides = document.querySelectorAll('.slide');
+
+
+
+let active = 0;
+function showSlide(i){
+  slides.forEach((s, idx)=> {
+    s.classList.toggle('active', idx === i);
+  });
+}
+showSlide(active);
+setInterval(()=> {
+  active = (active + 1) % slides.length;
+  showSlide(active);
+}, 6000); // 4.5s per slide
+
+
+
+
+
+
+
+
+</script>
+
+
+
+
+
+
+</body>
+</html>

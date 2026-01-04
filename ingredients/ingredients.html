@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Food Store - Select Your Product</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        justify-content: center;
+        background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836') no-repeat center center/cover;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        background: rgba(255, 255, 255, 0.7);
+        padding-top: 30px;
+        width: 400px;
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        margin: 250px auto;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+        margin-bottom: 20px;
+        color: #e67e22;
+    }
+
+    select {
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        margin-bottom: 20px;
+        font-size: 16px;
+    }
+
+    button {
+        background: #e67e22;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        font-size: 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        width: 100%;
+    }
+
+    button:hover {
+        background: #d35400;
+    }
+
+
+/* ========== HEADER (fixed) ========== */
+  header{
+    text-decoration: none;
+    position:fixed; top:0; left:0; right:0; height:64px; display:flex; align-items:center;
+    justify-content:space-between; padding:0 16px; gap:12px; z-index:1200;
+    background:rgb(46, 50, 39); color:rgb(72, 93, 99);
+    box-shadow: rgb(76, 151, 140);
+    text-decoration: none;
+  }
+  .left, .center, .right { display:flex; align-items:center; gap:12px; 
+color: #849136;}
+  .menu-btn{ font-size:22px; cursor:pointer; padding:8px; border-radius:30%; background:black; color:wheat; border: 2px solid black; }
+  .menu-btn:active{ transform:translateY(1px) scale(.995); 
+color: #e6eef8;
+}
+  .project-name{
+    font-family:'Poppins', sans-serif; font-weight:700; font: size 54px; letter-spacing:1px; color:white;
+    min-width:180px; text-align:center;
+  }
+  
+  
+  .signin { color:white; cursor:pointer; padding:6px 10px; border-radius:8px; font-weight:600; border: 2px solid black; background-color: rgba(75, 35, 35, 0.7); }
+
+  /* ========== SIDEBAR ========== */
+
+  .men { background-color: #275451; text-align: center;}
+  #sidebar {
+    position:fixed; top:0; left:0; height:450px; width:0; overflow:hidden; transition:width .32s ease;
+    background:var(--card); box-shadow: 6px 0 28px rgba(0,0,0,0.12); z-index:1300; padding-top:78px;
+    display:flex; flex-direction:column;
+    background-color: #707e5b;
+    border-radius: 22px;
+    color: #e6eef8;
+    text-decoration: none;
+  }
+
+.menuu { margin: auto;}
+  #sidebar.open{ width:260px; }
+  #sidebar .close{ position:absolute; right:12px; top:12px; cursor:pointer; font-size:18px; color:var(--muted); }
+  #sidebar nav{ display:flex; flex-direction:column; gap:6px; padding:18px; }
+  #sidebar nav a{
+    padding:12px 14px; border-radius:8px; color:var(--text); font-weight:600; display:flex; justify-content:space-between; align-items:center;
+  }
+  #sidebar nav a:hover{ background: rgb(79, 105, 97); }
+
+  
+  /* ========== LOGIN MODAL ========== */
+  #loginPopup{
+    position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:2200;
+    background: linear-gradient(180deg, rgba(3,6,10,0.45), rgba(3,6,10,0.6));
+  }
+  .login-box{
+    width:360px; max-width:92%; background: rgba(85, 85, 61, 0.8); border-radius:12px; padding:22px; box-shadow:var(--shadow);
+  }
+  .login-box h2{ margin:0 0 12px 0; font-family:'Poppins',sans-serif; }
+  .login-box input{
+    width:100%; padding:10px 12px; margin:8px 0; border-radius:8px; border:1px solid rgba(10,10,10,0.06);
+    background:beige; color:var(--text);
+  }
+  .login-action{ display:flex; gap:8px; margin-top:10px; }
+  .btn { padding:10px 14px; border-radius:9px; cursor:pointer; font-weight:700; border:none; }
+  .btn-primary{ background: transparent; color:#111; box-shadow:0 8px 18px rgba(0,0,0,0.12); }
+  .btn-ghost{ background:transparent; border:1px solid rgba(10,10,10,0.06); color:black; }
+
+  .btn-primary:hover { background: #707e5b;}
+.btn-ghost:hover { background: #707e5b;}
+
+
+a {
+  text-decoration: none;
+}
+
+
+
+
+
+</style>
+</head>
+<body>
+
+
+
+
+<!-- ========== HEADER ========== -->
+<header id="top" role="banner">
+  <div class="left">
+    <button class="menu-btn" onclick="openMenu()" aria-label="Open menu">Menu</button>
+  </div>
+
+  <div class="center" style="justify-content:center; flex:1;">
+    <!-- Project name with auto typing -->
+    <div class="project-name" id="projectTyping" aria-live="polite"> </div>
+  </div>
+
+  <div class="right">
+    
+    <div class="signin" onclick="openLogin()">Sign In</div>
+  </div>
+</header>
+
+
+<!-- ========== SIDEBAR ========== -->
+<aside id="sidebar" aria-hidden="true">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;">
+    <strong style="font-family:'Poppins',sans-serif ;" class="menuu">Menu</strong>
+    <div class="close" onclick="closeMenu()">✖</div>
+  </div>
+
+  <nav>
+    <a href="../mainpage.html" class="men">Home</a>
+    <a href="ingredients.html"  class="men">Food ingredients</a>
+    <a href="../process.html"  class="men">Food Processing</a>
+    <a href="../food shop/new product.html" class="men">Food Shop</a  >
+    <a href="../contact us/Contact.html"   class="men">Contact us</a>
+  </nav>
+
+</aside>
+
+
+
+<!-- ========== LOGIN POPUP ========== -->
+<div id="loginPopup" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="login-box" role="document" aria-labelledby="loginTitle">
+    <h2 id="loginTitle">Log in</h2>
+
+    <label style="display:block;font-size:13px;color:white;margin-top:8px">Username</label>
+    <input id="loginUser" type="text" placeholder="username">
+
+    <label style="display:block;font-size:13px;color:white;margin-top:8px">Password</label>
+    <input id="loginPass" type="password" placeholder="password">
+
+    <div class="login-action">
+      <button class="btn btn-primary" onclick="submitLogin()">Sign In</button>
+      <button class="btn btn-ghost" onclick="closeLogin()">Close</button>
+    </div>
+
+    </div>
+</div>
+ 
+
+
+
+
+
+<!-- ========== LOGIN POPUP ========== -->
+<div id="loginPopup" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="login-box" role="document" aria-labelledby="loginTitle">
+    <h2 id="loginTitle">Log in</h2>
+
+    <label style="display:block;font-size:13px;color:var(--muted);margin-top:8px">Username</label>
+    <input id="loginUser" type="text" placeholder="username">
+
+    <label style="display:block;font-size:13px;color:var(--muted);margin-top:8px">Password</label>
+    <input id="loginPass" type="password" placeholder="password">
+
+    <div class="login-action">
+      <button class="btn btn-primary" onclick="submitLogin()">Sign In</button>
+      <button class="btn btn-ghost" onclick="closeLogin()">Close</button>
+    </div>
+
+    </div>
+</div>
+
+
+
+
+<div class="container">
+    <h1>Choose Your Food Item</h1>
+    <select id="productSelect">
+        <option value="">-- Select a Product --</option>
+       <option value="kacchi/kacchi.html">Kacchi</option>
+        <option value="Firni/firni.html">Firni</option>
+        <option value=" chingri/chingri.html "> Chingri malai curry</option>
+        <option value="jam/jam.html">Jam</option>
+        <option value="ketchup/ketchup.html">Ketchup</option>
+        <option value="morog polao/morog.html">Morog Polao</option>
+        <option value="meat ball/meatball.html">Meat Ball</option>
+        <option value="pudding/pudding.html">Pudding</option>
+        <option value="soup/soup.html">Soup</option>
+        <option value="Mintlemon/mintlemon.html">Mint lemon</option>
+        <option value=""></option>
+        <option value=""></option>
+    </select>
+
+    <button onclick="goToProduct()">OK</button>
+</div>
+<footer style="position:fixed; bottom:0; left:0; width:100%; text-align:center; font-size:16px; color:#333; padding:12px 0; background:rgba(255,255,255,0.8); backdrop-filter:blur(5px); box-shadow:0 -3px 10px rgba(0,0,0,0.15);">
+© 2025 . All rights reserved by >© ID- 2407026__2407037__2407044__2407050 
+</footer>
+
+
+<script>
+function goToProduct() {
+    var page = document.getElementById("productSelect").value;
+    if (page) {
+        window.location.href = page;
+    } else {
+        alert("Please select a product first!");
+    }
+}
+
+
+
+
+/* ========== SIDEBAR CONTROLS ========== */
+const sidebar = document.getElementById('sidebar');
+function openMenu(){ sidebar.classList.add('open'); sidebar.setAttribute('aria-hidden','false'); }
+function closeMenu(){ sidebar.classList.remove('open'); sidebar.setAttribute('aria-hidden','true'); }
+
+/* close when clicking outside sidebar (on small screens) */
+document.addEventListener('click', (e)=>{
+  if (!sidebar.contains(e.target) && !e.target.closest('.menu-btn')) {
+    closeMenu();
+  }
+});
+
+
+/* ========== LOGIN MODAL ========== */
+const loginPopup = document.getElementById('loginPopup');
+function openLogin(){
+  loginPopup.style.display = 'flex';
+  loginPopup.setAttribute('aria-hidden','false');
+}
+function closeLogin(){
+  loginPopup.style.display = 'none';
+  loginPopup.setAttribute('aria-hidden','true');
+}
+// simple demo submit handler
+function submitLogin(){
+  const u = document.getElementById('loginUser').value;
+  // demo: accept non-empty
+  if (!u) { alert('enter username'); return; }
+  alert('Sagotomooo, ' + u + ' — Tasty tales hub');
+  closeLogin();
+}
+
+/* close login on backdrop click */
+loginPopup.addEventListener('click', (evt)=>{
+  if (evt.target === loginPopup) closeLogin();
+});
+
+
+/* ========== Typing effect for project name ========== */
+const typingEl = document.getElementById('projectTyping');
+const names = ["TASTY TALES HUB", "TASTY TALES HUB", "TASTY TALES HUB"]; // keep repeated for subtle loop
+let tIndex = 0, cIndex = 0, deleting=false;
+function typeLoop(){
+  const current = names[tIndex];
+  if (!deleting){
+    cIndex++;
+    typingEl.textContent = current.slice(0,cIndex);
+    if (cIndex === current.length){ deleting = true; setTimeout(typeLoop, 900); return; }
+    setTimeout(typeLoop, 90);
+  } else {
+    cIndex--;
+    typingEl.textContent = current.slice(0,cIndex);
+    if (cIndex === 0){ deleting=false; tIndex=(tIndex+1)%names.length; setTimeout(typeLoop, 400); return; }
+    setTimeout(typeLoop, 60);
+  }
+}
+typeLoop();
+
+</script>
+
+</body>
+</html>
+
+
+
+

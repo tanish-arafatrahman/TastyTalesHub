@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ingredient Calculator</title>
+<style>body {
+        font-family: Arial;
+        padding: 20px;
+        background-image: url(mint.jpeg);
+    }
+
+
+    h1
+    {
+         background-color: rgba(57, 117, 134, 0.5);
+         
+        position: relative;
+        background-position: center;
+        border-radius: 222px;
+text-align: center;
+color: rgb(234, 233, 224);
+
+
+
+    }
+a{
+
+text-decoration:none;
+  padding:10px 16px;
+  background:#b43030;
+  color:#fff;
+  border-radius:6px;
+  font-size:16px;
+  display:inline-block;
+
+}
+
+
+    span{ color: rgb(27, 30, 29);}
+    .container {
+
+        
+        display: flex;
+        gap: 50px;
+    
+        padding-top: 3%  ;
+        padding-left: 20%;
+        padding-right: 20%;
+    }
+    .left-box, .right-box {
+        border: 1px solid #000;
+        padding: 20px;
+       
+    }
+    .left-box {
+       background-color: rgba(57, 117, 134, 0.7);
+        backface-visibility: visible ;
+        border-radius: 20px;
+       position: relative;
+        top: 130px;
+        width: 200px;
+        height: 80px;
+        text-align: center;
+    }
+
+.right-box{
+border-radius: 22px;
+background-color: rgba(53, 150, 192, 0.8);
+
+color: #1d1717;
+text-align: center;
+
+}
+
+    table {
+        border-collapse: collapse;
+        width: 300px;
+    }
+    table, th, td {
+        border: 1px solid #000;
+        padding: 8px;
+    }</style>
+
+</head>
+<body>
+ <a href="javascript:history.back()"
+  
+>← Back
+</a>
+<h1>Ingredients measurement for <span><b>MINT LEMON JUICE</b></span></h1>
+
+<div class="container">
+
+    <!-- LEFT BOX -->
+    <div class="left-box">
+        <label><b>Select Person</b></label><br><br>
+        <input type="number" id="inputQty" placeholder="input your Quantity"  oninput="calculate()">
+    </div>
+
+    <!-- RIGHT BOX -->
+    <div class="right-box">
+        <h3> Ingredients</h3>
+
+        <table>
+            <tr>
+                <th>Ingredient</th>
+                <th>Quantity</th>
+            </tr>
+            <tr>
+                <td>Lemon</td>
+                <td id="lemon"></td>
+            </tr>
+            <tr>
+                <td>Sugar</td>
+                <td id="sugar"></td>
+            </tr>
+            <tr>
+                <td>Mint leaves</td>
+                <td id="mint leaves"></td>
+            </tr>
+            <tr>
+                <td>Salt</td>
+                <td id="salt"></td>
+            </tr>
+            <tr>
+                <td>Cold water</td>
+                <td id="cold water"></td>
+            </tr>
+            <tr>
+                <td>Ice cubes</td>
+                <td id="ice cubes"></td>
+            </tr>
+             
+            
+           
+
+     </table>
+
+    </div>
+</div>
+
+
+  
+<script>
+function calculate() {
+    let x = Number(document.getElementById("inputQty").value);
+
+    // You can change multipliers here
+    document.getElementById("lemon").innerHTML = x * 0.5 +"  piece";
+    document.getElementById("sugar").innerHTML = x * 2 +"  tsp";
+    document.getElementById("mint leaves").innerHTML = x * 6 +"  leaves";
+    document.getElementById("salt").innerHTML = x * 1 +"  pinch";
+    document.getElementById("cold water").innerHTML = x * 1 +"  cup";
+     document.getElementById("ice cubes").innerHTML = x * 2 +"  pcs";
+    
+
+}
+
+calculate(); // run at start
+</script>
+
+</body>
+</html>

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Store</title>
+
+<style>
+    body{
+       margin:0;
+    font-family: Arial, sans-serif;
+    background-image: url('space.jpg'); 
+    background-size: cover; 
+    background-attachment: fixed;
+    background-position: center center;
+    background-color: #f9f9f9; 
+    min-height: 100vh;
+}
+    
+    h1{
+        text-align:center;
+        padding:20px 0 10px; 
+        font-weight: 600;
+        color: #ffffff; 
+        text-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
+    }
+    .container{
+        max-width:1100px;
+        margin:auto;
+        padding:10px;
+    }
+    /* --- Filter Area Styling --- */
+    .filter-area {
+        text-align: center;
+        
+        margin-bottom: 25px;
+        margin-left: 36%;
+        
+        /* Adding a background and border-radius for clarity over the image */
+        background:greenyellow; 
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+             display: inline-block;
+    }
+    .filter-area label {
+        font-size: 22px;
+        font-weight: bold;
+        margin-right: 10px;
+        color: #333;
+       
+    }
+    .filter-area select {
+        padding: 10px 15px;
+        font-size: 16px;
+        border: 2px solid #ccc;
+        border-radius: 8px;
+        cursor: pointer;
+        outline: none;
+        transition: border-color 0.3s;
+    }
+    .filter-area select:focus {
+        border-color: #ff4b4b;
+    }
+    /* ----------------------------- */
+
+    .grid{
+        display:grid;
+        grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+        gap:15px;
+    }
+    .card{
+        background:aliceblue; 
+        padding:12px;
+        border-radius:10px;
+        box-shadow:0 4px 12px rgba(0,0,0,0.2); 
+        text-align:center;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    .card.hidden {
+        display: none;
+    }
+    .card img{
+        width:100%;
+        height:200px;
+        object-fit:cover;
+        border-radius:8px;
+    }
+    .name{
+        font-size:17px;
+        font-weight:bold;
+        margin-top:10px;
+    }
+    .price-rating-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 8px 0;
+        padding: 0 10px;
+    }
+    .price{
+        color:#ff4b4b;
+        font-size:16px;
+        font-weight:bold;
+        margin: 0;
+    }
+    .rating {
+        color: gold; 
+        font-size: 14px;
+        font-weight: bold;
+    }
+    .btn{
+        padding:10px 14px;
+        background:#ff4b4b;
+        color:#fff;
+        border-radius:6px;
+        text-decoration:none;
+        font-weight:bold;
+        display:inline-block;
+        margin-top:5px;
+        width: 80%;
+    }
+    .btn:hover{
+        background:#e63e3e;
+    }
+     .small{font-size:20px;color:wheat;}
+    
+/* nicher footer */
+    footer {
+  background: gray;
+  color: black;
+  text-align: center;
+  padding: 1.9rem 0;
+  font-size: 30px;
+  margin-top: 6rem;
+  font-weight: 800;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Our Products🛒 (Total 24 Items)</h1>
+
+<div class="container">
+    
+    <div class="filter-area">
+        <label for="category-filter">Category:</label>
+        <select id="category-filter" onchange="filterProducts()">
+            <option value="all">See All(24 Items)</option>
+            <option value="snacks">Snacks (8 Items)</option>
+            <option value="desserts">Desserts(8 Items)</option>
+            <option value="drinks">Soft Drinks(8 Items)</option>
+        </select>
+    </div>
+
+    <div class="grid" id="product-grid">
+
+        <div class="card" data-category="snacks">
+            <img src="Chicken shorma.webp">
+            <div class="name">Chicken Shawrma</div>
+            <div class="price-rating-container">
+                <div class="price">90 tk</div>
+                <div class="rating">⭐️⭐️⭐️⭐️ (4.0)</div>
+            </div>
+            <a class="btn" href="https://www.foodpanda.com.bd/restaurant/yz7g/snacks" target="_blank">Order Now</a>
+        </div>
+        <div class="card" data-category="snacks">
+            <img src="french fries.webp">
+            <div class="name">French Fries</div>
+            <div class="price-rating-container">
+                <div class="price">45 tk</div>
+                <div class="rating">⭐️⭐️⭐️⭐️ (4.0)</div>
+            </div>
+            <a class="btn" href="https://www.foodpanda.com.bd/restaurant/yz7g/snacks" target="_blank">Order Now</a>
+        </div>
+        <div class="card" data-category="snacks">
+            <img src="fried chicken.webp">
+            <div class="name">Fried Chicken</div>
+            <div class="price-rating-container">
+                <div class="price">120 tk</div>
+                <div class="rating">⭐️⭐️⭐️⭐️⭐️ (5.0)</div>
+            </div>
+            <a class="btn" href="" target="_blank">Order Now</a>
+        </div>
+        <div class="card" data-category="snacks">
+            <img src="pasta.webp">
+            <div class="name">Chicken Pasta</div>
+            <div class="price-rating-container">
+                <div class="price">150 tk</div>
+                <div class="rating">⭐️⭐️⭐️ (3.0)</div>
+            </div>
+            <a class="btn" href="https://www.foodpanda.com.bd/restaurant/yz7g/snacks" target="_blank">Order Now</a>
+        </div>
+        
+        <div class="card" data-category="snacks">
+            <img src="burger.webp">
+            <div class="name">Chicken Burger</div>
+            <div class="price-rating-container">
+                <div class="price">150 tk</div>
+                <div class="rating">⭐️⭐️⭐️⭐️ (4.5)</div>
+            </div>
+            <a class="btn" href="" target="_blank">Order Now</a>
+        </div>
+        <div class="card" data-category="snacks">
+            <img src="luchi.webp">
+            <div class="name">Luchi</div>
+            <div class="price-rating-container">
+                <div class="price">30 tk(3 pics)</div>
+                <div class="rating">⭐️⭐️⭐️⭐️ (4.0)</div>
+            </div>
+            <a class="btn" href="https://www.foodpanda.com.bd/restaurant/yz7g/snacks" target="_blank">Order Now</a>
+        </div>
+        <div class="card" data-category="snacks">
+            <img src="chaap.webp">
+            <div class="name">Chicken Chaap</div>
+            <div class="price-rating-container">
+                <div class="price">100 tk</div>
+                <div class="rating">⭐️⭐️⭐️ (3.5)</div>
+            </div>
+            <a class="btn" href="https://www.foodpanda.com.bd/restaurant/yz7g/snacks" target="_blank">Order Now</a>
+        </div>
+        <div class="card" data-category="snacks">
+            <img src="chowmin.webp">
+            <div class="name">Chicken Chaowmin</div>
+            <div class="price-rating-container">
+                <div class="price">80 tk</div>
+                <div class="rating">⭐️⭐️⭐️⭐️⭐️ (5.0)</div>
+            </div>
+            <a class="btn" href="https://www.foodpanda.com.bd/restaurant/yz7g/snacks" target="_blank">Order Now</a>
+        </div>
+
+        <div class="card" data-category="desserts">
+            <img src="Sweet_sour_curd_750gm.jpeg">
+            <div class="name">Sour Curd</div>
+            <div class="price-rating-container">
+                <div class="price">80 tk</div>
+                <div class="rating">⭐️⭐️⭐️ (3.5)</div>
+            </div>
+            <a class="btn" href="https://tastytreatbd.com/dessert-and-sweets/page-3/" target="_blank">Order Now</a>
+        </div>
+        <div class="card" data-category="desserts">
+            <img src="Sweet_Curd_Pot_750gm.jpeg">
+            <div class="name">Sweet Curd</div>
+            <div class="price-rating-container">
+                <div class="price">250 tk</div>
+                <div class="rating">⭐️⭐️⭐️⭐️ (4.5)</div>
+            </div>
+            <a class="btn" href="https://tastytreatbd.com/dessert-and-sweets/page-3/" target="_blank">Order Now</a>
+        </div>
+        <div class="card" data-category="desserts">
+            <img src="Pata_Chamcham.jpg">
+            <div class="name">Cham Cham</div>
+            <div class="price-rating-container">
+                <div class="price">300 tk</div>
+                <div class="rating">⭐️⭐️⭐️⭐️ (4.0)</div>
+            </div>
+            <a class="btn" href="https://tastytreatbd.com/dessert-and-sweets/page-3/" target="_blank">Order Now</a>
+        </div>
+        <div class="card" data-category="desserts">
+            <img src="Tasty-Tread-Turkish-Milk-Cake-100-tk-static-800x800 (1).jpg">
+            <div class="name">Arabic Phirni</div>
+            <div class="price-rating-container">
+                <div class="price">200 tk</div>
+                <div class="rating">⭐️⭐️⭐️ (3.0)</div>
+            </div>
+            <a class="btn" href="https://tastytreatbd.com/dessert-and-sweets/page-3/" target="_blank">Order Now</a>
+        </div>
+
+        <div class="card" data-category="desserts">
+            <img src="Motichur_Laddu_.jpg">
+            <div class="name">Laddu</div>
+            <div class="price-rating-container">
+                <div class="price">150 tk</div>
+                <div class="rating">⭐️⭐️⭐️⭐️⭐️ (5.0)</div>
+            </div>
+            <a class="btn" href="https://tastytreatbd.com/dessert-and-sweets/page-3/" target="_blank">Order Now</a>
+        </div>
+        <div class="card" data-category="desserts">
+            <img src="Patishapta_Pitha_100gm_±.jpg">
+            <div class="name">Patishapta Pitha</div>
+            <div class="price-rating-container">
+                <div class="price">180 tk</div>
+                <div class="rating">⭐️⭐️⭐️⭐️ (4.0)</div>
+            </div>
+            <a class="btn" href="https://tastytreatbd.com/dessert-and-sweets/page-3/" target="_blank">Order Now</a>
+        </div>
+        <div class="card" data-category="desserts">
+            <img src="Egg_Pudding.jpg">
+            <div class="name">Egg Pudding</div>
+            <div class="price-rating-container">
+                <div class="price">150 tk</div>
+                <div class="rating">⭐️⭐️⭐️ (3.5)</div>
+            </div>
+            <a class="btn" href="https://tastytreatbd.com/dessert-and-sweets/page-3/" target="_blank">Order Now</a>
+        </div>
+        <div class="card" data-category="desserts">
+            <img src="Baked_Yogurt_80gm.jpg">
+            <div class="name">Baked Yogurt</div>
+            <div class="price-rating-container">
+                <div class="price">130 tk</div>
+                <div class="rating">⭐️⭐️⭐️⭐️⭐️ (5.0)</div>
+            </div>
+            <a class="btn" href="https://tastytreatbd.com/dessert-and-sweets/page-3/" target="_blank">Order Now</a>
+        </div>
+
+        <div class="card" data-category="drinks">
+            <img src="mojo.webp">
+            <div class="name">Mojo (2li)</div>
+            <div class="price-rating-container">
+                <div class="price">110 tk</div>
+                <div class="rating">⭐️⭐️⭐️⭐️ (4.5)</div>
+            </div>
+            <a class="btn" href="https://www.foodpanda.com.bd/darkstore/w2lx/pandamart-gulshan-niketon/category/adb6ddbe-0333-4a9f-893a-cf96ee348469" target="_blank">Order Now</a>
+        </div>
+        <div class="card" data-category="drinks">
+            <img src="speed-can-250-ml.jpeg">
+            <div class="name">Speed Can</div>
+            <div class="price-rating-container">
+                <div class="price">55 tk</div>
+                <div class="rating">⭐️⭐️⭐️ (3.0)</div>
+            </div>
+            <a class="btn" href="https://www.foodpanda.com.bd/darkstore/w2lx/pandamart-gulshan-niketon/category/adb6ddbe-0333-4a9f-893a-cf96ee348469" target="_blank">Order Now</a>
+        </div>
+
+        <div class="card" data-category="drinks">
+            <img src="fanta.jpg">
+            <div class="name">Fanta</div>
+            <div class="price-rating-container">
+                <div class="price">45 tk</div>
+                <div class="rating">⭐️⭐️⭐️⭐️ (4.0)</div>
+            </div>
+            <a class="btn" href="https://www.foodpanda.com.bd/darkstore/w2lx/pandamart-gulshan-niketon/category/adb6ddbe-0333-4a9f-893a-cf96ee348469" target="_blank">Order Now</a>
+        </div>
+        <div class="card" data-category="drinks">
+            <img src="jeera-pani-250-ml.jpeg">
+            <div class="name">Jeera Pani(250 ml)</div>
+            <div class="price-rating-container">
+                <div class="price">30 tk</div>
+                <div class="rating">⭐️⭐️⭐️⭐️⭐️ (5.0)</div>
+            </div>
+            <a class="btn" href="https://www.foodpanda.com.bd/darkstore/w2lx/pandamart-gulshan-niketon/category/adb6ddbe-0333-4a9f-893a-cf96ee348469" target="_blank">Order Now</a>
+        </div>
+        <div class="card" data-category="drinks">
+            <img src="GOLKOJ-D.jpg">
+            <div class="name">Glucose</div>
+            <div class="price-rating-container">
+                <div class="price">100 tk</div>
+                <div class="rating">⭐️⭐️⭐️⭐️ (4.0)</div>
+            </div>
+            <a class="btn" href="https://www.foodpanda.com.bd/darkstore/w2lx/pandamart-gulshan-niketon/category/adb6ddbe-0333-4a9f-893a-cf96ee348469" target="_blank">Order Now</a>
+        </div>
+        <div class="card" data-category="drinks">
+            <img src="clemon.webp">
+            <div class="name">Clemon 2L</div>
+            <div class="price-rating-container">
+                <div class="price">110 tk</div>
+                <div class="rating">⭐️⭐️⭐️ (3.5)</div>
+            </div>
+            <a class="btn" href="https://www.foodpanda.com.bd/darkstore/w2lx/pandamart-gulshan-niketon/category/adb6ddbe-0333-4a9f-893a-cf96ee348469" target="_blank">Order Now</a>
+        </div>
+        <div class="card" data-category="drinks">
+            <img src="frutika-mango-juice-1-ltr.jpeg">
+            <div class="name">Frutika</div>
+            <div class="price-rating-container">
+                <div class="price">40 tk</div>
+                <div class="rating">⭐️⭐️⭐️⭐️⭐️ (5.0)</div>
+            </div>
+            <a class="btn" href="https://www.foodpanda.com.bd/darkstore/w2lx/pandamart-gulshan-niketon/category/adb6ddbe-0333-4a9f-893a-cf96ee348469" target="_blank">Order Now</a>
+        </div>
+        <div class="card" data-category="drinks">
+            <img src="power-carbonated-beverage-250ml.jpg">
+            <div class="name">Power</div>
+            <div class="price-rating-container">
+                <div class="price">25 tk</div>
+                <div class="rating">⭐️⭐️⭐️⭐️ (4.0)</div>
+            </div>
+            <a class="btn" href="https://www.foodpanda.com.bd/darkstore/w2lx/pandamart-gulshan-niketon/category/adb6ddbe-0333-4a9f-893a-cf96ee348469" target="_blank">Order Now</a>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    /**
+     * Filters the product cards displayed on the page based on the selected category.
+     */
+    function filterProducts() {
+        // 1. Get the selected category value (e.g., 'snacks', 'desserts', 'all')
+        const selectedCategory = document.getElementById('category-filter').value;
+
+        // 2. Get all product cards
+        const productCards = document.querySelectorAll('.card');
+
+        // 3. Loop through all cards and show/hide them based on the selection
+        productCards.forEach(card => {
+            const cardCategory = card.getAttribute('data-category');
+
+            if (selectedCategory === 'all' || selectedCategory === cardCategory)
+             {
+                // Show the card
+                card.classList.remove('hidden');
+            }
+             else {
+                // Hide the card
+                card.classList.add('hidden');
+            }
+        });
+    }
+</script>
+<footer>
+    <div class="small">
+      <p>|@Anurnon@|** Devloped by Id:50,26,37,44** |@ Bangladesh Agricultural University @|</p>
+    </div>
+  </footer>
+
+</body>
+</html>

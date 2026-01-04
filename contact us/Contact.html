@@ -1,0 +1,196 @@
+<!doctype html>
+<head>
+  <title>Contact Us </title>
+  <link rel="stylesheet" href="Contact css.css">
+</head>
+<body>
+
+
+<!-- ========== HEADER ========== -->
+<header id="top" role="banner">
+  <div class="left">
+    <button class="menu-btn" onclick="openMenu()" aria-label="Open menu">Menu</button>
+  </div>
+
+  <div class="center" style="justify-content:center; flex:1;">
+    <!-- Project name with auto typing -->
+    <div class="project-name" id="projectTyping" aria-live="polite"> </div>
+  </div>
+
+  <div class="right">
+    
+    <div class="signin" onclick="openLogin()">Sign In</div>
+  </div>
+</header>
+
+
+<!-- ========== SIDEBAR ========== -->
+<aside id="sidebar" aria-hidden="true">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;">
+    <strong style="font-family:'Poppins',sans-serif ;" class="menuu">Menu</strong>
+    <div class="close" onclick="closeMenu()">✖</div>
+  </div>
+
+  <nav>
+    <a href="../mainpage.html" class="men">Home</a>
+    <a href="../ingredients/ingredients.html"  class="men">Food ingredients</a>
+    <a href="../process.html"  class="men">Food Processing</a>
+    <a href="../food shop/new product.html" class="men">Food Shop</a  >
+    <a href="Contact.html"   class="men">Contact us</a>
+  </nav>
+
+</aside>
+
+
+
+<!-- ========== LOGIN POPUP ========== -->
+<div id="loginPopup" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="login-box" role="document" aria-labelledby="loginTitle">
+    <h2 id="loginTitle">Log in</h2>
+
+    <label style="display:block;font-size:13px;color:white;margin-top:8px">Username</label>
+    <input id="loginUser" type="text" placeholder="username">
+
+    <label style="display:block;font-size:13px;color:white;margin-top:8px">Password</label>
+    <input id="loginPass" type="password" placeholder="password">
+
+    <div class="login-action">
+      <button class="btn btn-primary" onclick="submitLogin()">Sign In</button>
+      <button class="btn btn-ghost" onclick="closeLogin()">Close</button>
+    </div>
+
+    </div>
+</div>
+ 
+
+
+
+
+  
+    
+  <div class="hh"> 
+<h1><b>Contact Us</b></h1></div> 
+
+  <main class="container">
+    <section class="grid">
+
+      <!-- Info 1 -->
+      <article class="card">
+        <div class="pic"><img src="tanish.jpeg" alt="Tanish"></div>
+        <div class="name">Tanish</div>
+        <div class="work">CEO</div>
+
+        <div class="info">
+            <div class="ph">ID: 2407037</div>
+                <div class="e">Email:arafat@gmail.com</div>
+          
+        </div>
+      </article>
+
+      <!-- Info 2 -->
+      <article class="card">
+        <div class="pic"><img src="faiza.jpeg" alt="Faiza"></div>
+        <div class="name">Faiza</div>
+        <div class="work">Adviser</div>
+
+        <div class="info">
+          <div class="ph">ID: 2407044</div>
+                <div class="e">Email:faiza@gmail.com</div>
+          
+        </div>
+      </article>
+
+      <!-- Info 3 -->
+      <article class="card">
+        <div class="pic"><img src="tamim.jpeg"></div>
+        <div class="name">Tamim Dari</div>
+        <div class="work">Project Manager</div>
+
+        <div class="info">
+          <div class="ph">ID: 2407050</div>
+                <div class="e">Email:tamim@gmail.com</div>
+          
+      </article>
+
+      <!-- Info 4 -->
+      <article class="card">
+        <div class="pic"><img src="samira.jpeg" alt="Samira"></div>
+        <div class="name">Samira</div>
+        <div class="work">Project Manager</div>
+
+        <div class="info">
+           <div class="ph">ID: 2407026</div>
+                <div class="e">Email:samira@gmail.com</div>
+          
+        </div>
+      </article>
+   
+
+    </section>
+  </main>
+    <footer style="position: fixed; bottom:0; left:0; width:100%; text-align:center; font-size:16px; color:#333; padding:12px 0; background:rgba(255,255,255,0.8); backdrop-filter:blur(5px); box-shadow:0 -3px 10px rgba(0,0,0,0.15);">
+© 2025 . All rights reserved by >© ID- 2407026__2407037__2407044__2407050 
+</footer>
+
+
+  <script>
+/* ========== SIDEBAR CONTROLS ========== */
+const sidebar = document.getElementById('sidebar');
+function openMenu(){ sidebar.classList.add('open'); sidebar.setAttribute('aria-hidden','false'); }
+function closeMenu(){ sidebar.classList.remove('open'); sidebar.setAttribute('aria-hidden','true'); }
+
+/* close when clicking outside sidebar (on small screens) */
+document.addEventListener('click', (e)=>{
+  if (!sidebar.contains(e.target) && !e.target.closest('.menu-btn')) {
+    closeMenu();
+  }
+});
+
+
+/* ========== LOGIN MODAL ========== */
+const loginPopup = document.getElementById('loginPopup');
+function openLogin(){
+  loginPopup.style.display = 'flex';
+  loginPopup.setAttribute('aria-hidden','false');
+}
+function closeLogin(){
+  loginPopup.style.display = 'none';
+  loginPopup.setAttribute('aria-hidden','true');
+}
+// simple demo submit handler
+function submitLogin(){
+  const u = document.getElementById('loginUser').value;
+  // demo: accept non-empty
+  if (!u) { alert('enter username'); return; }
+  alert('Sagotomooo, ' + u + ' — Tasty tales hub');
+  closeLogin();
+}
+
+/* close login on backdrop click */
+loginPopup.addEventListener('click', (evt)=>{
+  if (evt.target === loginPopup) closeLogin();
+});
+
+
+/* ========== Typing effect for project name ========== */
+const typingEl = document.getElementById('projectTyping');
+const names = ["TASTY TALES HUB", "TASTY TALES HUB", "TASTY TALES HUB"]; // keep repeated for subtle loop
+let tIndex = 0, cIndex = 0, deleting=false;
+function typeLoop(){
+  const current = names[tIndex];
+  if (!deleting){
+    cIndex++;
+    typingEl.textContent = current.slice(0,cIndex);
+    if (cIndex === current.length){ deleting = true; setTimeout(typeLoop, 900); return; }
+    setTimeout(typeLoop, 90);
+  } else {
+    cIndex--;
+    typingEl.textContent = current.slice(0,cIndex);
+    if (cIndex === 0){ deleting=false; tIndex=(tIndex+1)%names.length; setTimeout(typeLoop, 400); return; }
+    setTimeout(typeLoop, 60);
+  }
+}
+typeLoop();
+</script>
+</body>
+</html>

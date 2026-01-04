@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ingredient Calculator</title>
+<style>body {
+        font-family: Arial;
+        padding: 20px;
+        background-image: url(morog.jpeg);
+
+        background-size: cover;
+    }
+
+
+    h1
+    {
+         background-color: rgba(57, 117, 134, 0.5);
+         
+        position: relative;
+        background-position: center;
+        border-radius: 222px;
+text-align: center;
+color: rgb(234, 233, 224);
+
+
+
+    }
+a{
+
+text-decoration:none;
+  padding:10px 16px;
+  background:#b43030;
+  color:#fff;
+  border-radius:6px;
+  font-size:16px;
+  display:inline-block;
+
+}
+
+
+    span{ color: rgb(214, 135, 16);}
+    .container {
+
+        
+        display: flex;
+        gap: 50px;
+    
+        padding-top: 1%  ;
+        padding-left: 20%;
+        padding-right: 20%;
+    }
+    .left-box, .right-box {
+        border: 1px solid #000;
+        padding: 20px;
+       
+    }
+    .left-box {
+       background-color: rgba(57, 117, 134, 0.7);
+        backface-visibility: visible ;
+        border-radius: 20px;
+       position: relative;
+        top: 130px;
+        width: 200px;
+        height: 80px;
+        text-align: center;
+    }
+
+.right-box{
+border-radius: 22px;
+background-color: rgba(112, 148, 90, 0.8);
+
+color: #1d1717;
+text-align: center;
+
+}
+
+    table {
+        border-collapse: collapse;
+        width: 300px;
+    }
+    table, th, td {
+        border: 1px solid #000;
+        padding: 8px;
+    }</style>
+
+</head>
+<body>
+ <a href="javascript:history.back()"
+  
+>← Back
+</a>
+<h1>Ingredients measurement for <span><b>MOROG POLAO</b></span></h1>
+
+<div class="container">
+
+    <!-- LEFT BOX -->
+    <div class="left-box">
+        <label><b>Select Person</b></label><br><br>
+        <input type="number" id="inputQty" placeholder="input your Quantity"  oninput="calculate()">
+    </div>
+
+    <!-- RIGHT BOX -->
+    <div class="right-box">
+        <h3> Ingredients</h3>
+
+        <table>
+            <tr>
+                <th>Ingredient</th>
+                <th>Quantity</th>
+            </tr>
+            <tr>
+                <td>Rice</td>
+                <td id="rice"></td>
+            </tr>
+            <tr>
+                <td>chicken</td>
+                <td id="chicken"></td>
+            </tr>
+            <tr>
+                <td>Onion</td>
+                <td id="onion"></td>
+            </tr>
+            <tr>
+                <td> Garlic paste</td>
+                <td id="garlic paste"></td>
+            </tr>
+            <tr>
+                <td>Ginger paste</td>
+                <td id="ginger paste"></td>
+            </tr>
+            
+            <tr>
+                <td>Yogurt</td>
+                <td id="yogurt"></td>
+            </tr>
+             <tr>
+                <td>Ghee</td>
+                <td id="ghee"></td>
+            </tr>
+            <tr>
+                <td>Whole spices</td>
+                <td id="whole spices"></td>
+            </tr>
+            
+           
+            
+        </table>
+
+    </div>
+</div>
+
+
+  
+<script>
+function calculate() {
+    let x = Number(document.getElementById("inputQty").value);
+
+    // You can change multipliers here
+    document.getElementById("rice").innerHTML = x * 70 +"  g";
+    document.getElementById("chicken").innerHTML = x * 100 +"  g";
+    document.getElementById("onion").innerHTML = x * 0.5 +"  sliced";
+    document.getElementById("garlic paste").innerHTML = x * 0.5 +"  tsp";
+    document.getElementById("ginger paste").innerHTML = x * 0.5 +"  tbsp";
+    
+    document.getElementById("yogurt").innerHTML = x * 1 +"  tbsp";
+    document.getElementById("ghee").innerHTML = x * 1.5 +"  tsp";
+    document.getElementById("whole spices").innerHTML = x * 1 +"  pods";
+    
+    
+    
+
+}
+
+calculate(); // run at start
+</script>
+
+</body>
+</html>
